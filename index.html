@@ -949,7 +949,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </p>
 
             <!-- Penawaran & Tombol Beli -->
-           <div id="offer-section" class="mt-10 mb-6">
+            <div id="offer-section" class="mt-10 mb-6">
                 <p class="text-gray-500 line-through text-xl mb-1">Harga Normal: Rp 499.000</p>
                 <div class="bg-brand-red text-white inline-block px-6 py-2 rounded-full text-sm font-bold animate-bounce mb-2">PROMO HARI INI SAJA</div>
                 <p class="text-5xl font-black text-white mb-8">Hanya <span class="text-brand-red">Rp 97.000</span></p>
@@ -957,20 +957,30 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <div class="w-full max-w-2xl mx-auto bg-white rounded-xl p-1 border border-brand-red/50 shadow-[0_0_30px_rgba(229,9,20,0.4)] overflow-hidden">
                     <iframe id="myiframe" width="100%" frameborder="0" src="https://ebookstorecenter.myscalev.com/formfd" style="min-height: 400px; border-radius: 8px; background-color: white;"></iframe>
                     <script>
-        function isUrl(string){try{new URL(string)
-        return true}catch(_){return false}}
-        function isJSONObject(string){try{const parsed=JSON.parse(string)
-        return typeof parsed==='object'&&parsed!==null}catch(e){return false}}
-        function isIframeSameOrigin(){try{const doc=iframe.contentDocument||iframe.contentWindow.document
-        return true}catch(e){return false}}
-        window.addEventListener('message',function(e){if(e.origin==='https://ebookstorecenter.myscalev.com'){if(isUrl(e.data)){location.href=e.data}
-        if(isJSONObject(e.data)&&!isIframeSameOrigin()){const message=JSON.parse(e.data)
-        if(message.type==='resize'){resizeIframe(message.height)}}}},false)
-        document.addEventListener('DOMContentLoaded', function () {var observer = new IntersectionObserver(function (entries) {
-        entries.forEach((entry) => {if (entry.isIntersecting) {
-        iframe.src = iframe.src
-        observer.disconnect()}})})
-        observer.observe(iframe)})</script>
+                        const iframe = document.getElementById('myiframe');
+                        function resizeIframe(height) { iframe.style.height = height + 'px'; }
+                        function isUrl(string) { try { new URL(string); return true; } catch (_) { return false; } }
+                        function isJSONObject(string) { try { const parsed = JSON.parse(string); return typeof parsed === 'object' && parsed !== null; } catch (e) { return false; } }
+                        function isIframeSameOrigin() { try { const doc = iframe.contentDocument || iframe.contentWindow.document; return true; } catch (e) { return false; } }
+                        window.addEventListener('message', function (e) {
+                            if (e.origin === 'https://ebookstorecenter.myscalev.com') {
+                                if (isUrl(e.data)) { location.href = e.data; }
+                                if (isJSONObject(e.data) && !isIframeSameOrigin()) {
+                                    const message = JSON.parse(e.data);
+                                    if (message.type === 'resize') { resizeIframe(message.height); }
+                                }
+                            }
+                        }, false);
+                        document.addEventListener('DOMContentLoaded', function () {
+                            var observer = new IntersectionObserver(function (entries) {
+                                entries.forEach((entry) => {
+                                    if (entry.isIntersecting) {
+                                        iframe.src = iframe.src;
+                                        observer.disconnect();
+                                    }
+                                });
+                            });
+                            observer.observe(iframe);
                     <script>(function(){var f=document.getElementById('orderhero-frame-6a64c31477acd609f30c981d');if(!f)return;window.addEventListener('message',function(e){if(!e.data||!e.source)return;if(f.contentWindow!==e.source)return;if(e.data.type==='orderhero:resize'){f.style.height=e.data.height+'px';}if(e.data.type==='orderhero:request-viewport'){var r=f.getBoundingClientRect();var sy=window.scrollY||window.pageYOffset||0;e.source.postMessage({type:'orderhero:viewport-info',iframeY:r.top+sy,scrollY:sy,viewH:window.innerHeight},'*');}if(e.data.type==='orderhero:navigate'&&typeof e.data.url==='string'){var navUrl=e.data.url;if(navUrl.indexOf('/')===0){navUrl=e.origin+navUrl;}window.location.href=navUrl;}});})();</script>
                 </div>
 
